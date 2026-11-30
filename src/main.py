@@ -61,12 +61,14 @@ def organize_downloads(
 
     for item in downloads_path.iterdir():
         if item.is_file():
-            file_ext = item.suffix.lower()
+            # Match on the full name so multi-part extensions like .tar.gz work
+            # (item.suffix would only return ".gz")
+            file_name = item.name.lower()
             moved = False
 
             # Find matching category
             for category, extensions in categories.items():
-                if file_ext in extensions:
+                if file_name.endswith(tuple(extensions)):
                     if create_folders:
                         (downloads_path / category).mkdir(exist_ok=True)
                     
