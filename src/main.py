@@ -4,7 +4,7 @@ from textblob import TextBlob
 from pathlib import Path
 import shutil
 
-mcp = FastMCP("Pesrsonal Assistant")
+mcp = FastMCP("Personal Assistant")
 
 @mcp.tool()
 def analyze_your_mood(user_text: str)-> str:

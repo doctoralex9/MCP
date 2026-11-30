@@ -49,13 +49,3 @@ This project provides a custom [MCP](https://modelcontextprotocol.io) server for
 
 Interact with your new tools directly within the Claude interface. For example, you can ask Claude to organize your Downloads folder (try a dry run first) or to analyze your mood.
 
-## Docker (unfinished experiment)
-
-The `Dockerfile` and the FastAPI wrapper in `src/main.py` were an attempt to run the server in a container over HTTP. I never finished it, so it doesn't work yet. Use the Quick Start above instead. Two things are still missing:
-
-- **The container can't see your files.** The organizer needs your Downloads folder, so the folder would have to be mounted as a volume (for example `-v C:\Users\<YourUser>\Downloads:/data`) and its path passed in through an environment variable.
-- **The HTTP wrapper isn't wired correctly.** `src/main.py` mounts the `FastMCP` object directly on FastAPI, but that object isn't a web app, so requests to `/mcp` fail. It would need to mount `mcp.streamable_http_app()` and start `mcp.session_manager` in FastAPI's lifespan.
-
-Because the main tool works on files on your own computer, running it directly on your machine, as in the Quick Start, is the simpler setup.
-
----
