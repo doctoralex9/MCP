@@ -31,6 +31,8 @@ This project provides a custom [MCP](https://modelcontextprotocol.io) server for
            "run",
            "--with",
            "mcp[cli]",
+           "--with",
+           "textblob",
            "mcp",
            "run",
            "c:\\Users\\<YourUser>\\Desktop\\MCP\\src\\main.py"
